@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Black Arena Online</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+  </head>
+  <body>
+    <main id="app">
+      <section id="login" class="auth hidden">
+        <div>
+          <p class="eyebrow">BLACK ARENA ONLINE</p>
+          <h1>Black Arena</h1>
+          <p>Sign in with Keycloak and fight other players in the same real-time PvP arena.</p>
+          <a class="primary" href="/login">Login with Keycloak</a>
+        </div>
+      </section>
+
+      <section id="hud" class="hud hidden">
+        <div class="brand">
+          <span>BLACK ARENA</span>
+          <strong id="playerName">-</strong>
+        </div>
+        <div class="bars">
+          <div class="hp"><i id="hpFill"></i></div>
+          <span id="hpText">HP 0 / 0</span>
+        </div>
+        <div class="score" id="scoreboard"></div>
+        <a class="logout" href="/logout">Logout</a>
+      </section>
+
+      <div id="reticle" class="reticle hidden"></div>
+      <div id="hint" class="hint hidden">
+        WASD: Move / S: Back Guard / Shift+W: Run / Mouse: Camera / Wheel: Distance / Click: Attack / Space: Jump / Shift: Step / R: Ultimate
+      </div>
+      <canvas id="scene"></canvas>
+    </main>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/static/js/three.module.js"
+        }
+      }
+    </script>
+    <script type="module" src="/static/js/main.js"></script>
+  </body>
+</html>

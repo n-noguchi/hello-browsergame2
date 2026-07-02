@@ -1,0 +1,40 @@
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.0
+    container_name: black-arena-keycloak
+    command:
+      - start-dev
+      - --import-realm
+    environment:
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin
+      KC_HTTP_ENABLED: "true"
+      KC_HOSTNAME: localhost
+      KC_HOSTNAME_PORT: 8180
+      KC_HOSTNAME_STRICT: "false"
+      KC_DB: dev-file
+    ports:
+      - "8180:8080"
+    volumes:
+      - ./keycloak/import:/opt/keycloak/data/import
+
+  backend:
+    build: ./backend
+    container_name: black-arena-backend
+    environment:
+      KEYCLOAK_URL: http://localhost:8180
+      KEYCLOAK_INTERNAL_URL: http://host.docker.internal:8180
+      KEYCLOAK_REALM: game
+      KEYCLOAK_CLIENT_ID: game-client
+      KEYCLOAK_CLIENT_SECRET: game-client-secret
+      CLIENT_BASE_URL: http://localhost:8100
+      SESSION_SECRET: dev-session-secret-please-change
+    ports:
+      - "8100:8000"
+    volumes:
+      - ./backend/app:/app/app
+      - ./backend/static:/app/static
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      - keycloak

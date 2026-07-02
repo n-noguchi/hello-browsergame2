@@ -1,0 +1,70 @@
+{
+  "realm": "game",
+  "enabled": true,
+  "sslRequired": "none",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": false,
+  "editUsernameAllowed": false,
+  "bruteForceProtected": false,
+  "roles": {
+    "realm": [
+      { "name": "fighter", "description": "Arena player" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "game-client",
+      "name": "Black Arena Browser Client",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "game-client-secret",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": false,
+      "frontchannelLogout": true,
+      "redirectUris": ["http://localhost:8100/callback"],
+      "webOrigins": ["http://localhost:8100"],
+      "attributes": {
+        "post.logout.redirect.uris": "http://localhost:8100/*"
+      },
+      "defaultClientScopes": ["web-origins", "profile", "roles", "email"],
+      "optionalClientScopes": ["address", "phone", "offline_access", "microprofile-jwt"]
+    }
+  ],
+  "users": [
+    {
+      "username": "alice",
+      "enabled": true,
+      "email": "alice@example.com",
+      "emailVerified": true,
+      "firstName": "Alice",
+      "lastName": "Blade",
+      "realmRoles": ["fighter", "default-roles-game"],
+      "credentials": [{ "type": "password", "value": "alicepass", "temporary": false }]
+    },
+    {
+      "username": "bob",
+      "enabled": true,
+      "email": "bob@example.com",
+      "emailVerified": true,
+      "firstName": "Bob",
+      "lastName": "Ash",
+      "realmRoles": ["fighter", "default-roles-game"],
+      "credentials": [{ "type": "password", "value": "bobpass", "temporary": false }]
+    },
+    {
+      "username": "testuser",
+      "enabled": true,
+      "email": "testuser@example.com",
+      "emailVerified": true,
+      "firstName": "Test",
+      "lastName": "Knight",
+      "realmRoles": ["fighter", "default-roles-game"],
+      "credentials": [{ "type": "password", "value": "password", "temporary": false }]
+    }
+  ]
+}
